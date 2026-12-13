@@ -1,4 +1,8 @@
 # Changes
+## 0.5.1
+### Fixes
+* Fix #157: Removed the obsolete `CONNECTION_CLASS = CONN_CLASS_LOCAL_POLL` from the config flow. Home Assistant has ignored this attribute for a long time and now logs a deprecation warning for the `CONN_CLASS_LOCAL_POLL` constant, which will be removed in HA 2027.5.0.
+
 ## 0.5.0
 ### Fixes
 * Make it work with Home Assistant 2026.11.0
