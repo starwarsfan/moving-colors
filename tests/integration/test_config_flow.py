@@ -1,8 +1,12 @@
 """Integration tests for Moving Colors config flow."""
 
+import inspect
+
 from homeassistant import config_entries, data_entry_flow
 from homeassistant.core import HomeAssistant
 
+from custom_components.moving_colors import config_flow
+from custom_components.moving_colors.config_flow import MovingColorsConfigFlowHandler
 from custom_components.moving_colors.const import (
     DEBUG_ENABLED,
     DOMAIN,
@@ -242,3 +246,14 @@ async def test_options_flow_successful_update(hass: HomeAssistant, mock_light: s
     await hass.async_block_till_done()
 
     assert result["type"] == data_entry_flow.FlowResultType.CREATE_ENTRY
+
+
+def test_config_flow_does_not_use_deprecated_connection_class() -> None:
+    """Regression test for #157: CONN_CLASS_* constants are deprecated in HA.
+
+    Accessing ``config_entries.CONN_CLASS_LOCAL_POLL`` triggers a deprecation
+    warning (removal in HA 2027.5.0), and ``CONNECTION_CLASS`` on a config flow
+    has had no effect for a long time, so it must not be set at all.
+    """
+    assert "CONNECTION_CLASS" not in MovingColorsConfigFlowHandler.__dict__
+    assert "CONN_CLASS_" not in inspect.getsource(config_flow)
